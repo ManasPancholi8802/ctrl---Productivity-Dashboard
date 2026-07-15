@@ -60,6 +60,18 @@ body {
   --focus-btn-dark-bg: #2f5fdd;
   --focus-btn-dark-fg: #ffffff;
   --focus-btn-icon-bg: rgba(255, 255, 255, 0.18);
+
+  /* Todo List page */
+  --priority-accent: #ea580c;   /* left-border accent on an important task */
+  --star-color: #d97706;        /* filled "important" star */
+  --star-outline: #c9ccd1;      /* empty star outline, if you add unstarred stars later */
+  --insight-overdue-dot: var(--danger);
+  --insight-active-dot: var(--accent-blue);
+  --insight-bolt-color: #d97706;
+  --progress-track: rgba(255, 255, 255, 0.28);
+  --progress-fill: #ffffff;
+  --photo-overlay-from: rgba(20, 20, 20, 0.05);
+  --photo-overlay-to: rgba(10, 10, 10, 0.75);
 }
 
 /* ---------------------------------------------------------------------
@@ -96,6 +108,16 @@ html.dark {
   --focus-btn-dark-bg: #0a0a0a;
   --focus-btn-dark-fg: #f5f6f7;
   --focus-btn-icon-bg: rgba(255, 255, 255, 0.12);
+
+  /* Todo List page */
+  --priority-accent: #fb923c;
+  --star-color: #fbbf24;
+  --star-outline: #4b4b4f;
+  --insight-bolt-color: #fbbf24;
+  --progress-track: rgba(255, 255, 255, 0.2);
+  --progress-fill: #ffffff;
+  --photo-overlay-from: rgba(0, 0, 0, 0.1);
+  --photo-overlay-to: rgba(0, 0, 0, 0.85);
 }
 
 /* =====================================================================
@@ -162,8 +184,9 @@ body.dashboard-body {
   border-top: 1px solid var(--border-color);
 }
 
-/* ===========================  MAIN AREA / HEADER  ============================= */
-
+/* =====================================================================
+   MAIN AREA / HEADER
+===================================================================== */
 
 .main-area {
   background-color: var(--bg-page);
@@ -213,7 +236,9 @@ html.dark .theme-toggle {
   color: #f5c451; /* sun glyph reads warm in dark mode */
 }
 
-/* ============================ GENERIC CARD ================================= */
+/* =====================================================================
+   GENERIC CARD
+===================================================================== */
 
 .card {
   background-color: var(--bg-card);
@@ -277,7 +302,9 @@ html.dark .theme-toggle {
   color: var(--text-muted);
 }
 
-/* ============================ BUTTONS ================================= */
+/* =====================================================================
+   BUTTONS
+===================================================================== */
 
 .btn {
   display: inline-flex;
@@ -532,4 +559,226 @@ html.dark .theme-toggle {
   justify-content: center;
   box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
   border: 4px solid var(--bg-page);
+}
+
+/* =====================================================================
+   SPA PAGE TOGGLE
+   ---------------------------------------------------------------------
+   Every top-level "page" (Dashboard, Todo List, ...) is a sibling
+   <section class="page"> inside <main>. Only ".page--active" is shown.
+   Add/remove that class with your own JS to switch pages; there is no
+   script here doing it for you.
+===================================================================== */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* =====================================================================
+   TODO LIST PAGE
+===================================================================== */
+
+/* Search / add-task text inputs */
+.text-input {
+  width: 100%;
+  background-color: var(--bg-card-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  padding: 0.7rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.text-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Wraps an input that has a leading icon (the search field) */
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-wrap .input-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-icon-wrap .text-input {
+  padding-left: 2.5rem;
+}
+
+/* "8 Tasks" style pill next to a section heading */
+.tasks-pill {
+  background-color: var(--accent-blue-tint);
+  color: var(--accent-blue-text-on-tint);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+}
+
+/* Individual task row */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Important / priority task gets a colored left accent border */
+.task-item--priority {
+  border-left: 4px solid var(--priority-accent);
+}
+
+/* Completed tasks sit on the muted surface */
+.task-item--completed {
+  background-color: var(--bg-card-muted);
+  box-shadow: none;
+}
+
+.task-text {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.task-text--done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Checkbox glyph (purely visual, no real <input>) */
+.task-checkbox {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 0.4rem;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+}
+
+.task-checkbox--checked {
+  background-color: var(--text-muted);
+  border-color: var(--text-muted);
+  color: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-star {
+  flex-shrink: 0;
+  color: var(--star-outline);
+}
+
+.task-star--filled {
+  color: var(--star-color);
+}
+
+/* "Completed (3)" collapsible group header */
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  cursor: default;
+}
+
+/* Your Progress card: reuses .card--focus for the blue surface; these
+   rules add the progress bar + decorative trend icon on top of it */
+.progress-copy {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--progress-track);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--progress-fill);
+}
+
+.trend-icon {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1rem;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+/* Quick Insights */
+.insight-bolt {
+  color: var(--insight-bolt-color);
+}
+
+.insight-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  margin-top: 0.45rem;
+  flex-shrink: 0;
+}
+
+.insight-dot--overdue {
+  background-color: var(--insight-overdue-dot);
+}
+
+.insight-dot--active {
+  background-color: var(--insight-active-dot);
+}
+
+/* Photo + quote card
+   NOTE: this is a placeholder illustration (gradient + icon), not a real
+   photo. Replace the background on .photo-card with your own
+   background-image: url("...") whenever you have an actual asset. */
+.photo-card {
+  position: relative;
+  min-height: 220px;
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+  background-image:
+    linear-gradient(to top, var(--photo-overlay-to) 0%, var(--photo-overlay-from) 65%),
+    linear-gradient(135deg, #cdbba0 0%, #a9c2b0 50%, #8fa9c9 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+.photo-card__icon {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.photo-card__quote {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-width: 26ch;
 }

@@ -30,7 +30,17 @@
 
         <!-- Primary nav -->
         <nav class="flex flex-col gap-1">
-          <a href="#" class="nav-item nav-item--active">
+          <!--
+          data-page-target points at the <section id="..."> in <main> that
+          this link should reveal. Nothing here toggles it yet — hook your
+          own click handler up to swap "nav-item--active" on the links and
+          "page--active" on the matching <section class="page">.
+        -->
+          <a
+            href="#"
+            class="nav-item nav-item--active"
+            data-page-target="page-dashboard"
+          >
             <span class="nav-item__icon">
               <!-- Grid / Dashboard icon -->
               <svg
@@ -52,7 +62,7 @@
             <span class="text-[15px]">Dashboard</span>
           </a>
 
-          <a href="#" class="nav-item">
+          <a href="#" class="nav-item" data-page-target="page-todo">
             <span class="nav-item__icon">
               <!-- Checklist icon -->
               <svg
@@ -274,292 +284,498 @@
         </div>
       </header>
 
-      <!-- Row 1: Todo Overview / Daily Goals / Focus Session -->
-      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <!-- Todo Overview card -->
-        <div class="card p-6 flex flex-col">
-          <div class="flex items-center justify-between mb-5">
-            <span class="icon-badge icon-badge--blue">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="20"
-                height="20"
-              >
-                <path d="M9 6h11"></path>
-                <path d="M9 12h11"></path>
-                <path d="M9 18h11"></path>
-                <path d="m3 6 1.5 1.5L7 5"></path>
-                <path d="m3 12 1.5 1.5L7 11"></path>
-                <path d="m3 18 1.5 1.5L7 17"></path>
-              </svg>
-            </span>
-            <span class="status-pill">ACTIVE</span>
+      <!-- ======================= PAGE: DASHBOARD ======================= -->
+      <section id="page-dashboard" class="page ">
+        <!-- Row 1: Todo Overview / Daily Goals / Focus Session -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <!-- Todo Overview card -->
+          <div class="card p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <span class="icon-badge icon-badge--blue">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M9 6h11"></path>
+                  <path d="M9 12h11"></path>
+                  <path d="M9 18h11"></path>
+                  <path d="m3 6 1.5 1.5L7 5"></path>
+                  <path d="m3 12 1.5 1.5L7 11"></path>
+                  <path d="m3 18 1.5 1.5L7 17"></path>
+                </svg>
+              </span>
+              <span class="status-pill">ACTIVE</span>
+            </div>
+
+            <h3 class="card-title text-xl font-bold mb-4">Todo Overview</h3>
+
+            <dl class="flex flex-col divide-y stat-divider mb-5">
+              <div class="flex items-center justify-between py-3">
+                <dt class="stat-label">Total Tasks</dt>
+                <dd class="stat-value text-xl font-bold">12</dd>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <dt class="stat-label">Completed</dt>
+                <dd class="stat-value text-xl font-bold">8</dd>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <dt class="stat-label">Important</dt>
+                <dd class="stat-value stat-value--danger text-xl font-bold">
+                  3
+                </dd>
+              </div>
+            </dl>
+
+            <button type="button" class="btn btn--primary mt-auto">
+              View Tasks
+            </button>
           </div>
 
-          <h3 class="card-title text-xl font-bold mb-4">Todo Overview</h3>
-
-          <dl class="flex flex-col divide-y stat-divider mb-5">
-            <div class="flex items-center justify-between py-3">
-              <dt class="stat-label">Total Tasks</dt>
-              <dd class="stat-value text-xl font-bold">12</dd>
+          <!-- Daily Goals card -->
+          <div class="card p-6 flex flex-col items-center text-center">
+            <div class="w-full flex items-center mb-5">
+              <span class="icon-badge icon-badge--peach">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="20"
+                  height="20"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1"></circle>
+                </svg>
+              </span>
             </div>
-            <div class="flex items-center justify-between py-3">
-              <dt class="stat-label">Completed</dt>
-              <dd class="stat-value text-xl font-bold">8</dd>
-            </div>
-            <div class="flex items-center justify-between py-3">
-              <dt class="stat-label">Important</dt>
-              <dd class="stat-value stat-value--danger text-xl font-bold">3</dd>
-            </div>
-          </dl>
 
-          <button type="button" class="btn btn--primary mt-auto">
-            View Tasks
-          </button>
-        </div>
+            <h3 class="card-title text-xl font-bold mb-6 w-full text-left">
+              Daily Goals
+            </h3>
 
-        <!-- Daily Goals card -->
-        <div class="card p-6 flex flex-col items-center text-center">
-          <div class="w-full flex items-center mb-5">
-            <span class="icon-badge icon-badge--peach">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="20"
-                height="20"
-              >
-                <circle cx="12" cy="12" r="9"></circle>
-                <circle cx="12" cy="12" r="5"></circle>
-                <circle cx="12" cy="12" r="1"></circle>
-              </svg>
-            </span>
+            <!-- Progress ring built with conic-gradient, no JS -->
+            <div class="progress-ring mb-6" style="--progress: 60%">
+              <div class="progress-ring__inner">
+                <span class="progress-ring__value">3/5</span>
+                <span class="progress-ring__label">Goals</span>
+              </div>
+            </div>
+
+            <p class="stat-label mb-6">Keep going! You're 60% there.</p>
+
+            <button type="button" class="btn btn--outline mt-auto w-full">
+              Manage Goals
+            </button>
           </div>
 
-          <h3 class="card-title text-xl font-bold mb-6 w-full text-left">
-            Daily Goals
-          </h3>
-
-          <!-- Progress ring built with conic-gradient, no JS -->
-          <div class="progress-ring mb-6" style="--progress: 60%">
-            <div class="progress-ring__inner">
-              <span class="progress-ring__value">3/5</span>
-              <span class="progress-ring__label">Goals</span>
-            </div>
-          </div>
-
-          <p class="stat-label mb-6">Keep going! You're 60% there.</p>
-
-          <button type="button" class="btn btn--outline mt-auto w-full">
-            Manage Goals
-          </button>
-        </div>
-
-        <!-- Focus Session card -->
-        <div
-          class="card card--focus p-6 flex flex-col items-center text-center relative overflow-hidden"
-        >
-          <span class="focus-blob focus-blob--top"></span>
-          <span class="focus-blob focus-blob--bottom"></span>
-
-          <svg
-            class="mb-3 relative z-10"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            width="28"
-            height="28"
+          <!-- Focus Session card -->
+          <div
+            class="card card--focus p-6 flex flex-col items-center text-center relative overflow-hidden"
           >
-            <path d="M10 2h4"></path>
-            <path d="M12 14v-4"></path>
-            <circle cx="12" cy="14" r="8"></circle>
-          </svg>
+            <span class="focus-blob focus-blob--top"></span>
+            <span class="focus-blob focus-blob--bottom"></span>
 
-          <h3 class="text-lg font-semibold mb-2 relative z-10">
-            Focus Session
-          </h3>
-          <p class="focus-timer relative z-10 mb-6">25:00</p>
-
-          <div class="flex items-center gap-2 relative z-10 w-full">
-            <button type="button" class="btn btn--focus-light flex-1">
-              Start
-            </button>
-            <button type="button" class="btn btn--focus-dark flex-1">
-              Pause
-            </button>
-            <button
-              type="button"
-              class="btn btn--focus-icon"
-              aria-label="Reset"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="18"
-                height="18"
-              >
-                <path d="M3 12a9 9 0 1 0 3-6.7"></path>
-                <path d="M3 4v5h5"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Row 2: Daily Inspiration / Weather -->
-      <section class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6 mb-6">
-        <!-- Daily Inspiration -->
-        <div class="card card--muted p-8 relative overflow-hidden">
-          <span class="quote-mark" aria-hidden="true">&rdquo;</span>
-          <p class="eyebrow mb-4">DAILY INSPIRATION</p>
-          <blockquote class="quote-text mb-6">
-            "Success is the sum of small efforts repeated day in and day out."
-          </blockquote>
-          <cite class="quote-author block mb-4">&mdash; Robert Collier</cite>
-          <a href="#" class="new-quote-link">
-            New Quote
             <svg
+              class="mb-3 relative z-10"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              width="16"
-              height="16"
+              width="28"
+              height="28"
             >
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
+              <path d="M10 2h4"></path>
+              <path d="M12 14v-4"></path>
+              <circle cx="12" cy="14" r="8"></circle>
             </svg>
-          </a>
-        </div>
 
-        <!-- Weather -->
-        <div class="card p-0 overflow-hidden">
-          <div class="grid grid-cols-[1.1fr_1fr] h-full">
-            <div class="weather-left p-6 flex flex-col justify-between">
-              <div>
-                <h3 class="card-title text-lg font-bold leading-tight">
-                  Jaipur
-                </h3>
-                <p class="stat-label">India</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <!-- Sun icon -->
+            <h3 class="text-lg font-semibold mb-2 relative z-10">
+              Focus Session
+            </h3>
+            <p class="focus-timer relative z-10 mb-6">25:00</p>
+
+            <div class="flex items-center gap-2 relative z-10 w-full">
+              <button type="button" class="btn btn--focus-light flex-1">
+                Start
+              </button>
+              <button type="button" class="btn btn--focus-dark flex-1">
+                Pause
+              </button>
+              <button
+                type="button"
+                class="btn btn--focus-icon"
+                aria-label="Reset"
+              >
                 <svg
                   viewBox="0 0 24 24"
-                  fill="currentColor"
-                  width="26"
-                  height="26"
-                  class="weather-sun-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="18"
+                  height="18"
                 >
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <g
+                  <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                  <path d="M3 4v5h5"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: Daily Inspiration / Weather -->
+        <section class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6 mb-6">
+          <!-- Daily Inspiration -->
+          <div class="card card--muted p-8 relative overflow-hidden">
+            <span class="quote-mark" aria-hidden="true">&rdquo;</span>
+            <p class="eyebrow mb-4">DAILY INSPIRATION</p>
+            <blockquote class="quote-text mb-6">
+              "Success is the sum of small efforts repeated day in and day out."
+            </blockquote>
+            <cite class="quote-author block mb-4">&mdash; Robert Collier</cite>
+            <a href="#" class="new-quote-link">
+              New Quote
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="16"
+                height="16"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Weather -->
+          <div class="card p-0 overflow-hidden">
+            <div class="grid grid-cols-[1.1fr_1fr] h-full">
+              <div class="weather-left p-6 flex flex-col justify-between">
+                <div>
+                  <h3 class="card-title text-lg font-bold leading-tight">
+                    Jaipur
+                  </h3>
+                  <p class="stat-label">India</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <!-- Sun icon -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    width="26"
+                    height="26"
+                    class="weather-sun-icon"
+                  >
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <g
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M12 2v2"></path>
+                      <path d="M12 20v2"></path>
+                      <path d="m4.93 4.93 1.41 1.41"></path>
+                      <path d="m17.66 17.66 1.41 1.41"></path>
+                      <path d="M2 12h2"></path>
+                      <path d="M20 12h2"></path>
+                      <path d="m6.34 17.66-1.41 1.41"></path>
+                      <path d="m19.07 4.93-1.41 1.41"></path>
+                    </g>
+                  </svg>
+                  <span class="weather-temp">31&deg;C</span>
+                </div>
+              </div>
+
+              <div class="weather-right p-6 flex flex-col justify-center gap-5">
+                <div class="flex items-center gap-3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
                     stroke="currentColor"
                     stroke-width="2"
                     stroke-linecap="round"
+                    stroke-linejoin="round"
+                    width="18"
+                    height="18"
                   >
-                    <path d="M12 2v2"></path>
-                    <path d="M12 20v2"></path>
-                    <path d="m4.93 4.93 1.41 1.41"></path>
-                    <path d="m17.66 17.66 1.41 1.41"></path>
-                    <path d="M2 12h2"></path>
-                    <path d="M20 12h2"></path>
-                    <path d="m6.34 17.66-1.41 1.41"></path>
-                    <path d="m19.07 4.93-1.41 1.41"></path>
-                  </g>
-                </svg>
-                <span class="weather-temp">31&deg;C</span>
-              </div>
-            </div>
-
-            <div class="weather-right p-6 flex flex-col justify-center gap-5">
-              <div class="flex items-center gap-3">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    d="M12 2.69s6 7.34 6 11.31A6 6 0 0 1 6 14C6 10.03 12 2.69 12 2.69Z"
-                  ></path>
-                </svg>
-                <div class="leading-tight">
-                  <p class="stat-label">Humidity</p>
-                  <p class="card-title font-semibold">45%</p>
+                    <path
+                      d="M12 2.69s6 7.34 6 11.31A6 6 0 0 1 6 14C6 10.03 12 2.69 12 2.69Z"
+                    ></path>
+                  </svg>
+                  <div class="leading-tight">
+                    <p class="stat-label">Humidity</p>
+                    <p class="card-title font-semibold">45%</p>
+                  </div>
                 </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  width="18"
-                  height="18"
-                >
-                  <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
-                  <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
-                  <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
-                </svg>
-                <div class="leading-tight">
-                  <p class="stat-label">Wind Speed</p>
-                  <p class="card-title font-semibold">12 km/h</p>
+                <div class="flex items-center gap-3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    width="18"
+                    height="18"
+                  >
+                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                  </svg>
+                  <div class="leading-tight">
+                    <p class="stat-label">Wind Speed</p>
+                    <p class="card-title font-semibold">12 km/h</p>
+                  </div>
                 </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
-                  ></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <div class="leading-tight">
-                  <p class="stat-label">Visibility</p>
-                  <p class="card-title font-semibold">10 km</p>
+                <div class="flex items-center gap-3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    width="18"
+                    height="18"
+                  >
+                    <path
+                      d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <div class="leading-tight">
+                    <p class="stat-label">Visibility</p>
+                    <p class="card-title font-semibold">10 km</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
+
+        <!-- Row 3: Today's Schedule -->
+        <section class="card p-6 relative">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <span class="icon-badge icon-badge--blue">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="18"
+                  height="18"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <path d="M8 2v4"></path>
+                  <path d="M16 2v4"></path>
+                  <path d="M3 10h18"></path>
+                </svg>
+              </span>
+              <h3 class="card-title text-xl font-bold">Today's Schedule</h3>
+            </div>
+            <button type="button" class="btn btn--outline">Open Planner</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="#" class="schedule-item">
+              <div>
+                <p class="schedule-time">09:00 AM</p>
+                <p class="schedule-title">Study JS</p>
+                <p class="schedule-subtitle">Focus: Closures &amp; Scopes</p>
+              </div>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                class="schedule-chevron"
+              >
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </a>
+
+            <a href="#" class="schedule-item">
+              <div>
+                <p class="schedule-time">11:00 AM</p>
+                <p class="schedule-title">Assignment</p>
+                <p class="schedule-subtitle">Cloud Architecture Project</p>
+              </div>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                class="schedule-chevron"
+              >
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </a>
+
+            <a href="#" class="schedule-item">
+              <div>
+                <p class="schedule-time">02:00 PM</p>
+                <p class="schedule-title">Gym</p>
+                <p class="schedule-subtitle">Leg Day &amp; Cardio</p>
+              </div>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                class="schedule-chevron"
+              >
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Floating add button, overlapping bottom-right of the card -->
+          <button type="button" class="fab" aria-label="Add schedule item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="22"
+              height="22"
+            >
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+        </section>
       </section>
 
-      <!-- Row 3: Today's Schedule -->
-      <section class="card p-6 relative">
-        <div class="flex items-center justify-between mb-5">
-          <div class="flex items-center gap-3">
-            <span class="icon-badge icon-badge--blue">
+      <!-- ======================= PAGE: TODO LIST ======================= -->
+      <section id="page-todo" class="page active">
+        <!-- Search / add-task toolbar -->
+        <div class="card p-4 mb-6">
+          <div class="flex flex-col md:flex-row items-stretch gap-3">
+            <label class="input-icon-wrap flex-1">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+                class="input-icon"
+              >
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="text"
+                class="text-input"
+                placeholder="Search tasks..."
+              />
+            </label>
+
+            <input
+              type="text"
+              class="text-input flex-[1.4]"
+              placeholder="Add a new task..."
+            />
+
+            <button type="button" class="btn btn--primary whitespace-nowrap">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="16"
+                height="16"
+              >
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+              </svg>
+              Add Task
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6">
+          <!-- Left column: task lists -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="card-title text-xl font-bold">Today's Focus</h3>
+              <span class="tasks-pill">8 Tasks</span>
+            </div>
+
+            <div class="flex flex-col gap-4 mb-6">
+              <!-- Plain task -->
+              <div class="task-item">
+                <span class="task-checkbox" aria-hidden="true"></span>
+                <p class="task-text flex-1">Review Q3 Marketing Strategy</p>
+              </div>
+
+              <!-- Priority task: colored left accent + starred -->
+              <div class="task-item task-item--priority">
+                <span class="task-checkbox" aria-hidden="true"></span>
+                <p class="task-text flex-1">
+                  Prepare presentation for Board meeting
+                </p>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  width="20"
+                  height="20"
+                  class="task-star task-star--filled"
+                >
+                  <path
+                    d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"
+                  ></path>
+                </svg>
+              </div>
+
+              <!-- Plain task -->
+              <div class="task-item">
+                <span class="task-checkbox" aria-hidden="true"></span>
+                <p class="task-text flex-1">Team sync: Design system updates</p>
+              </div>
+            </div>
+
+            <!-- Collapsible "Completed" group (static — arrow just indicates it's expandable) -->
+            <div class="collapsible-header mb-4">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -570,98 +786,160 @@
                 width="18"
                 height="18"
               >
-                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                <path d="M8 2v4"></path>
-                <path d="M16 2v4"></path>
-                <path d="M3 10h18"></path>
+                <path d="m6 9 6 6 6-6"></path>
               </svg>
-            </span>
-            <h3 class="card-title text-xl font-bold">Today's Schedule</h3>
+              <h4 class="card-title font-bold">Completed (3)</h4>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div class="task-item task-item--completed">
+                <span
+                  class="task-checkbox task-checkbox--checked"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    width="12"
+                    height="12"
+                  >
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </span>
+                <p class="task-text task-text--done flex-1">
+                  Update project documentation
+                </p>
+              </div>
+
+              <div class="task-item task-item--completed">
+                <span
+                  class="task-checkbox task-checkbox--checked"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    width="12"
+                    height="12"
+                  >
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                </span>
+                <p class="task-text task-text--done flex-1">
+                  Reply to client emails
+                </p>
+              </div>
+            </div>
           </div>
-          <button type="button" class="btn btn--outline">Open Planner</button>
+
+          <!-- Right column: progress, insights, photo quote -->
+          <div class="flex flex-col gap-6">
+            <!-- Your Progress -->
+            <div class="card card--focus p-6 relative overflow-hidden">
+              <span class="focus-blob focus-blob--top"></span>
+
+              <h3 class="text-lg font-bold mb-2 relative z-10">
+                Your Progress
+              </h3>
+              <p class="progress-copy relative z-10 mb-5">
+                You've completed 65% of your weekly goals. Keep it up!
+              </p>
+
+              <div class="progress-bar relative z-10 mb-3" aria-hidden="true">
+                <div class="progress-bar__fill" style="width: 65%"></div>
+              </div>
+
+              <p class="text-white font-bold relative z-10">12/18 Tasks Done</p>
+
+              <!-- decorative trend icon -->
+              <svg
+                class="trend-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="56"
+                height="56"
+              >
+                <path d="M3 17 9 11 13 15 21 7"></path>
+                <path d="M15 7h6v6"></path>
+              </svg>
+            </div>
+
+            <!-- Quick Insights -->
+            <div class="card p-6">
+              <div class="flex items-center gap-2 mb-5">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="18"
+                  height="18"
+                  class="insight-bolt"
+                >
+                  <path d="M13 2 3 14h7l-1 8 11-14h-7l0-6Z"></path>
+                </svg>
+                <h3 class="card-title font-bold text-lg">Quick Insights</h3>
+              </div>
+
+              <div class="flex flex-col gap-5">
+                <div class="flex gap-3">
+                  <span class="insight-dot insight-dot--overdue"></span>
+                  <div>
+                    <p class="card-title font-semibold">Overdue</p>
+                    <p class="stat-label">
+                      2 tasks from yesterday need attention.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <span class="insight-dot insight-dot--active"></span>
+                  <div>
+                    <p class="card-title font-semibold">Most Active</p>
+                    <p class="stat-label">
+                      You are most productive between 9 AM - 11 AM.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo + quote card -->
+            <!-- Placeholder artwork: swap the .photo-card background-image
+               declaration in styles.css for a real photo whenever you have one. -->
+            <div class="photo-card">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="40"
+                height="40"
+                class="photo-card__icon"
+              >
+                <rect x="3" y="5" width="18" height="13" rx="1.5"></rect>
+                <path d="M3 15l4.5-4.5a2 2 0 0 1 2.8 0L13 13"></path>
+                <path d="M14 12l1.6-1.6a2 2 0 0 1 2.8 0L21 13"></path>
+                <circle cx="8" cy="9" r="1.5"></circle>
+              </svg>
+              <p class="photo-card__quote">
+                "Focus on being productive instead of busy."
+              </p>
+            </div>
+          </div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <a href="#" class="schedule-item">
-            <div>
-              <p class="schedule-time">09:00 AM</p>
-              <p class="schedule-title">Study JS</p>
-              <p class="schedule-subtitle">Focus: Closures &amp; Scopes</p>
-            </div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              width="18"
-              height="18"
-              class="schedule-chevron"
-            >
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </a>
-
-          <a href="#" class="schedule-item">
-            <div>
-              <p class="schedule-time">11:00 AM</p>
-              <p class="schedule-title">Assignment</p>
-              <p class="schedule-subtitle">Cloud Architecture Project</p>
-            </div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              width="18"
-              height="18"
-              class="schedule-chevron"
-            >
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </a>
-
-          <a href="#" class="schedule-item">
-            <div>
-              <p class="schedule-time">02:00 PM</p>
-              <p class="schedule-title">Gym</p>
-              <p class="schedule-subtitle">Leg Day &amp; Cardio</p>
-            </div>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              width="18"
-              height="18"
-              class="schedule-chevron"
-            >
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Floating add button, overlapping bottom-right of the card -->
-        <button type="button" class="fab" aria-label="Add schedule item">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            width="22"
-            height="22"
-          >
-            <path d="M12 5v14"></path>
-            <path d="M5 12h14"></path>
-          </svg>
-        </button>
       </section>
     </main>
   </body>
