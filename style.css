@@ -1,0 +1,535 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+/* =====================================================================
+   THEME TOKENS
+   ---------------------------------------------------------------------
+   All colors are defined as CSS custom properties (variables) on :root
+   for the LIGHT theme (the default), then re-declared inside
+   `html.dark { ... }` for the DARK theme.
+
+   Nothing here is wired up to JavaScript. To preview dark mode, add
+   the "dark" class to the <html> tag by hand:
+       <html lang="en" class="dark">
+   Every component below reads its colors from these variables, so the
+   whole page re-themes itself automatically once that class is present.
+===================================================================== */
+
+:root {
+  /* Page & surfaces */
+  --bg-page: #eef1f6;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-muted: #eef0f3;
+  /* border between sidebar/cards and the page */
+  --border-color: #e7e9ee;
+
+  /* Text */
+  --text-primary: #14161a;
+  --text-secondary: #6b7280;
+  --text-muted: #9aa1ab;
+
+  /* Brand blue */
+  --accent-blue: #1d4ed8;
+  --accent-blue-strong: #1e40af;
+  --accent-blue-tint: #e3ecfd;   /* active nav item background */
+  --accent-blue-text-on-tint: #1d4ed8;
+
+  /* Status colors */
+  --danger: #d92d2d;
+  --peach-bg: #fbe7d8;
+  --peach-fg: #c2622a;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+
+  /* Focus session card (always blue in both themes, tuned separately) */
+  --focus-bg: #1d4ed8;
+  --focus-bg-blob: rgba(255, 255, 255, 0.08);
+  --focus-btn-light-bg: #ffffff;
+  --focus-btn-light-fg: #1d4ed8;
+  --focus-btn-dark-bg: #2f5fdd;
+  --focus-btn-dark-fg: #ffffff;
+  --focus-btn-icon-bg: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------------------------------------------------------------------
+   DARK THEME OVERRIDES
+   Same variable names, different values. Because every component below
+   is built with var(--...), this single block re-skins the entire UI.
+--------------------------------------------------------------------- */
+html.dark {
+  --bg-page: #0a0a0a;
+  --bg-sidebar: #0d0d0d;
+  --bg-card: #131313;
+  --bg-card-muted: #191919;
+  --border-color: #262626;
+
+  --text-primary: #f5f6f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --accent-blue: #93c5fd;
+  --accent-blue-strong: #bfdbfe;
+  --accent-blue-tint: #16233f;
+  --accent-blue-text-on-tint: #93c5fd;
+
+  --danger: #f87171;
+  --peach-bg: #3a2a1c;
+  --peach-fg: #f0a86b;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  --focus-bg: #1d4ed8;
+  --focus-bg-blob: rgba(255, 255, 255, 0.06);
+  --focus-btn-light-bg: #93c5fd;
+  --focus-btn-light-fg: #0b1220;
+  --focus-btn-dark-bg: #0a0a0a;
+  --focus-btn-dark-fg: #f5f6f7;
+  --focus-btn-icon-bg: rgba(255, 255, 255, 0.12);
+}
+
+/* =====================================================================
+   BASE / LAYOUT
+===================================================================== */
+
+body.dashboard-body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------------------------------------------------------------------
+   SIDEBAR
+--------------------------------------------------------------------- */
+
+.sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+}
+
+.brand-title {
+  color: var(--accent-blue);
+}
+
+.brand-subtitle {
+  color: var(--text-muted);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-card-muted);
+  color: var(--text-primary);
+}
+
+.nav-item__icon {
+  display: inline-flex;
+  color: inherit;
+}
+
+/* Active nav state (Dashboard) */
+.nav-item--active {
+  background-color: var(--accent-blue-tint);
+  color: var(--accent-blue-text-on-tint);
+  font-weight: 600;
+}
+
+.nav-item--active:hover {
+  background-color: var(--accent-blue-tint);
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border-color);
+}
+
+/* ===========================  MAIN AREA / HEADER  ============================= */
+
+
+.main-area {
+  background-color: var(--bg-page);
+}
+
+.page-title {
+  color: var(--text-primary);
+}
+
+.date-text {
+  color: var(--accent-blue);
+}
+
+.time-text {
+  color: var(--text-secondary);
+}
+
+/* Theme toggle button (static — no click behavior wired up) */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  cursor: default;
+}
+
+/* Only one of the two icons is shown at a time, purely via CSS */
+.theme-toggle__icon--sun {
+  display: none;
+}
+.theme-toggle__icon--moon {
+  display: inline-flex;
+}
+html.dark .theme-toggle__icon--sun {
+  display: inline-flex;
+}
+html.dark .theme-toggle__icon--moon {
+  display: none;
+}
+html.dark .theme-toggle {
+  background-color: #1b1b1b;
+  color: #f5c451; /* sun glyph reads warm in dark mode */
+}
+
+/* ============================ GENERIC CARD ================================= */
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.card--muted {
+  background-color: var(--bg-card-muted);
+  border-color: transparent;
+}
+
+.card-title {
+  color: var(--text-primary);
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  color: var(--text-primary);
+}
+
+.stat-value--danger {
+  color: var(--danger);
+}
+
+.stat-divider > div + div {
+  border-top: 1px solid var(--border-color);
+}
+.stat-divider > div {
+  border-color: var(--border-color);
+}
+
+/* Small icon badge used at the top of several cards */
+.icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-badge--blue {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+}
+.icon-badge--peach {
+  background-color: var(--peach-bg);
+  color: var(--peach-fg);
+}
+
+/* "ACTIVE" pill on the Todo Overview card */
+.status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ============================ BUTTONS ================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: default; /* static mockup — no interactivity requested */
+  transition: background-color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* =====================================================================
+   DAILY GOALS — progress ring
+   Built with a conic-gradient "donut" (no SVG, no JS): the --progress
+   custom property (set inline in the HTML) controls the fill amount.
+===================================================================== */
+
+.progress-ring {
+  --ring-track: var(--border-color);
+  --ring-fill: var(--accent-blue);
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    var(--ring-fill) calc(var(--progress)),
+    var(--ring-track) 0
+  );
+}
+
+.progress-ring__inner {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.progress-ring__label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* =====================================================================
+   FOCUS SESSION CARD
+===================================================================== */
+
+.card--focus {
+  background-color: var(--focus-bg);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.focus-timer {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* Decorative translucent circles in the corners */
+.focus-blob {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--focus-bg-blob);
+  pointer-events: none;
+}
+.focus-blob--top {
+  width: 120px;
+  height: 120px;
+  top: -40px;
+  right: -30px;
+}
+.focus-blob--bottom {
+  width: 90px;
+  height: 90px;
+  bottom: -30px;
+  left: -20px;
+}
+
+.btn--focus-light {
+  background-color: var(--focus-btn-light-bg);
+  color: var(--focus-btn-light-fg);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+}
+
+.btn--focus-dark {
+  background-color: var(--focus-btn-dark-bg);
+  color: var(--focus-btn-dark-fg);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+}
+
+.btn--focus-icon {
+  background-color: var(--focus-btn-icon-bg);
+  color: #ffffff;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================================
+   DAILY INSPIRATION CARD
+===================================================================== */
+
+.eyebrow {
+  color: var(--accent-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.quote-text {
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  max-width: 34ch;
+}
+
+.quote-author {
+  color: var(--text-secondary);
+}
+
+.new-quote-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Big decorative quotation mark in the corner */
+.quote-mark {
+  position: absolute;
+  top: 0.5rem;
+  right: 1.5rem;
+  font-size: 7rem;
+  line-height: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text-primary);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   WEATHER CARD
+===================================================================== */
+
+.weather-left {
+  background-color: var(--bg-card-muted);
+}
+
+.weather-right {
+  background-color: var(--bg-card);
+}
+
+.weather-sun-icon {
+  color: #f5a623;
+}
+
+.weather-temp {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* =====================================================================
+   TODAY'S SCHEDULE
+===================================================================== */
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--bg-card-muted);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+}
+
+.schedule-time {
+  color: var(--accent-blue);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.15rem;
+}
+
+.schedule-title {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.schedule-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.schedule-chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Floating action button, overlapping the bottom-right corner of the
+   schedule card */
+.fab {
+  position: absolute;
+  bottom: -22px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+  border: 4px solid var(--bg-page);
+}
